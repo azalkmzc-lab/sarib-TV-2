@@ -278,6 +278,15 @@
         "https://blc2cr.linkip.org/live/90160_.m3u8"
       ],
       "group": "Movies"
+    },
+    {
+      "name": "ثمانية سبورت 1",
+      "logo": "",
+      "url": "https://fastlyrwb-live.cdn.intigral-ott.net/bpk-tv/STCT1/wv-pr/manifest.mpd&keys=714c789c76686632652eefc19f18c3db:962cee49ee9422b44a6c60a7999854ad#",
+      "urls": [
+        "https://fastlyrwb-live.cdn.intigral-ott.net/bpk-tv/STCT1/wv-pr/manifest.mpd&keys=714c789c76686632652eefc19f18c3db:962cee49ee9422b44a6c60a7999854ad#"
+      ],
+      "group": "XTV Sport"
     }
   ],
   "xtream_accounts": {
