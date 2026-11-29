@@ -320,8 +320,8 @@
   "app_control": {
     "maintenance_mode": false,
     "maintenance_message": "",
-    "min_version": 10,
-    "latest_version": 10,
+    "min_version": 20,
+    "latest_version": 20,
     "latest_name": "1.6",
     "update_url": "",
     "apk_url": "",
