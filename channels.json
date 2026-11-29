@@ -308,6 +308,15 @@
         "https://shd-amg-fast.edgenextcdn.net/tx015/playlist.m3u8"
       ],
       "group": "Movies"
+    },
+    {
+      "name": "ثمانية سبورت 2",
+      "logo": "",
+      "url": "http://primetvott-4k.de5.net:2095/live/4116039046/6281134156/2093348.ts",
+      "urls": [
+        "http://primetvott-4k.de5.net:2095/live/4116039046/6281134156/2093348.ts"
+      ],
+      "group": "8 Sport"
     }
   ],
   "xtream_accounts": {
