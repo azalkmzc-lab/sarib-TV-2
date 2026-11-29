@@ -320,6 +320,15 @@
         "http://primetvott-4k.de5.net:2095/live/4116039046/6281134156/2093348.ts"
       ],
       "group": "8 Sport"
+    },
+    {
+      "name": "بوظبي رياضية",
+      "logo": "",
+      "url": "https://ev-tcn-dxb-cdn.aws.playco.com/live/eds/Abu_Dhabi_Sports_1_HD/DASH/Abu_Dhabi_Sports_1_HD.mpd?|drmScheme=clearkey&drmLicense=1bec6ac7cd9a02dd75da2278ba3183ef:029edcf6b6c737595445a1a3a390edb3",
+      "urls": [
+        "https://ev-tcn-dxb-cdn.aws.playco.com/live/eds/Abu_Dhabi_Sports_1_HD/DASH/Abu_Dhabi_Sports_1_HD.mpd?|drmScheme=clearkey&drmLicense=1bec6ac7cd9a02dd75da2278ba3183ef:029edcf6b6c737595445a1a3a390edb3"
+      ],
+      "group": "XTV Sport"
     }
   ],
   "xtream_accounts": {
