@@ -411,5 +411,10 @@
       "url": "",
       "urls": []
     }
+  },
+  "appSettings": {
+    "player": {
+      "userAgent": "OSCARTV2021"
+    }
   }
 }
