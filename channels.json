@@ -351,7 +351,7 @@
     },
     {
       "name": "Starz Movies",
-      "logo": "",
+      "logo": "https://www.eand.ae/en/c/devices/smart-tvs/starzplay-shahid-vip/overview/_jcr_content/root/container/container8837473431/container2131989153/teaser_8845565638.coreimg.png/1686146905138/starz-play-overview-img.png",
       "url": "https://ev-tcn-dxb-cdn.aws.playco.com/live/eds/Starzplay_Movies/DASH/Starzplay_Movies.mpd?|drmScheme=clearkey&drmLicense=4b59fc6829905f9875d7359cdf6a083b:81474bc4d05be9cb5a6a5bce74da9771",
       "urls": [
         "https://ev-tcn-dxb-cdn.aws.playco.com/live/eds/Starzplay_Movies/DASH/Starzplay_Movies.mpd?|drmScheme=clearkey&drmLicense=4b59fc6829905f9875d7359cdf6a083b:81474bc4d05be9cb5a6a5bce74da9771"
