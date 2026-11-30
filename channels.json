@@ -348,6 +348,15 @@
         "http://195.128.27.253:2095/live/4116039046/6281134156/2627418.ts"
       ],
       "group": "XTV Sport"
+    },
+    {
+      "name": "Starz Movies",
+      "logo": "",
+      "url": "https://ev-tcn-dxb-cdn.aws.playco.com/live/eds/Starzplay_Movies/DASH/Starzplay_Movies.mpd?|drmScheme=clearkey&drmLicense=4b59fc6829905f9875d7359cdf6a083b:81474bc4d05be9cb5a6a5bce74da9771",
+      "urls": [
+        "https://ev-tcn-dxb-cdn.aws.playco.com/live/eds/Starzplay_Movies/DASH/Starzplay_Movies.mpd?|drmScheme=clearkey&drmLicense=4b59fc6829905f9875d7359cdf6a083b:81474bc4d05be9cb5a6a5bce74da9771"
+      ],
+      "group": "Steers"
     }
   ],
   "xtream_accounts": {
