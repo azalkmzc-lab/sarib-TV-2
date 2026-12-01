@@ -381,15 +381,6 @@
         "https://fastlyrwb-live.cdn.intigral-ott.net/bpk-tv/STCF/wv-pr/manifest.mpd?|drmScheme=clearkey&drmLicense=5b743d2a372f811f09c7fa55b9f842df:c5a1e1a129825f6cf52521c5217126a4"
       ],
       "group": "Movies"
-    },
-    {
-      "name": "تجارب",
-      "logo": "",
-      "url": "https://api.speedapp.space/hhuqckpg/w4q92sydi4/28.m3u8|User-Agent=Dalvik/2.1.0 (Linux;Android9;Build/PI)&Referer=",
-      "urls": [
-        "https://api.speedapp.space/hhuqckpg/w4q92sydi4/28.m3u8|User-Agent=Dalvik/2.1.0 (Linux;Android9;Build/PI)&Referer="
-      ],
-      "group": "BOX"
     }
   ],
   "xtream_accounts": {
