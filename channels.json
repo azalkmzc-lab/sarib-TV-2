@@ -442,7 +442,9 @@
     "server4_channels": {
       "enabled": true,
       "url": "https://raw.githubusercontent.com/azalkmzc-lab/sarib-TV-2/refs/heads/main/ahmed_all_live.m3u8",
-      "urls": []
+      "urls": [
+        "https://raw.githubusercontent.com/azalkmzc-lab/sarib-TV-2/refs/heads/main/ahmed_all_live_all_servers.m3u8"
+      ]
     }
   },
   "appSettings": {
