@@ -447,7 +447,7 @@
   },
   "appSettings": {
     "player": {
-      "userAgent": "OSCARTV2021"
+      "userAgent": ""
     }
   }
 }
