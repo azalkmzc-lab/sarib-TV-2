@@ -381,6 +381,15 @@
         "https://fastlyrwb-live.cdn.intigral-ott.net/bpk-tv/STCF/wv-pr/manifest.mpd?|drmScheme=clearkey&drmLicense=5b743d2a372f811f09c7fa55b9f842df:c5a1e1a129825f6cf52521c5217126a4"
       ],
       "group": "Movies"
+    },
+    {
+      "name": "تجربة بث",
+      "logo": "",
+      "url": "https://wideiptv.mandoosports.workers.dev/liveflash1hd.m3u8|User-Agent=flash Player&Referer=flash tv1",
+      "urls": [
+        "https://wideiptv.mandoosports.workers.dev/liveflash1hd.m3u8|User-Agent=flash Player&Referer=flash tv1"
+      ],
+      "group": "BOX"
     }
   ],
   "xtream_accounts": {
