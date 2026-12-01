@@ -390,6 +390,15 @@
         "https://wideiptv.mandoosports.workers.dev/liveflash1hd.m3u8|User-Agent=flash Player&Referer=flash tv1"
       ],
       "group": "BOX"
+    },
+    {
+      "name": "XTV Sport 5",
+      "logo": "",
+      "url": "https://api.speedapp.space/hhuqckpg/w4q92sydi4/32.m3u8|User-Agent=Dalvik/2.1.0 (Linux;Android9;Build/PI)&Referer=",
+      "urls": [
+        "https://api.speedapp.space/hhuqckpg/w4q92sydi4/32.m3u8|User-Agent=Dalvik/2.1.0 (Linux;Android9;Build/PI)&Referer="
+      ],
+      "group": "XTV Sport"
     }
   ],
   "xtream_accounts": {
