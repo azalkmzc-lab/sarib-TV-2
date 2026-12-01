@@ -39,7 +39,9 @@
       "logo": "",
       "url": "https://blcco.linkip.org/live/899_.m3u8",
       "urls": [
-        "https://blcco.linkip.org/live/899_.m3u8"
+        "https://blcco.linkip.org/live/899_.m3u8",
+        "https://wideiptv.mandoosports.workers.dev/liveflash1hd.m3u8|User-Agent=flash Player&Referer=flash tv1",
+        "https://fastlyrwb-live.cdn.intigral-ott.net/bpk-tv/STC/wv-pr/manifest.mpd&keys=47f0ab58f5a81c20b5b69dc494cbe102:1e0719da653c2b4652f0b0bf84d96c74"
       ],
       "group": "Play kids"
     },
