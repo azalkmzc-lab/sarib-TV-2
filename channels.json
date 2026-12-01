@@ -370,6 +370,15 @@
         "https://ev-tcn-dxb-cdn.aws.playco.com/live/eds/StarzPlay_Series/DASH/StarzPlay_Series.mpd?|drmScheme=clearkey&drmLicense=f9fd1dd7d0716e37456c3e17f27ee7ba:3a00049c27da50ba56f081aef1b2d0b1"
       ],
       "group": "STARZ PLAY"
+    },
+    {
+      "name": "Aflaflam",
+      "logo": "",
+      "url": "https://fastlyrwb-live.cdn.intigral-ott.net/bpk-tv/STCF/wv-pr/manifest.mpd?|drmScheme=clearkey&drmLicense=5b743d2a372f811f09c7fa55b9f842df:c5a1e1a129825f6cf52521c5217126a4",
+      "urls": [
+        "https://fastlyrwb-live.cdn.intigral-ott.net/bpk-tv/STCF/wv-pr/manifest.mpd?|drmScheme=clearkey&drmLicense=5b743d2a372f811f09c7fa55b9f842df:c5a1e1a129825f6cf52521c5217126a4"
+      ],
+      "group": "Movies"
     }
   ],
   "xtream_accounts": {
