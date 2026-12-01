@@ -440,7 +440,7 @@
   "match_streams": {},
   "channel_sources": {
     "server4_channels": {
-      "enabled": false,
+      "enabled": true,
       "url": "https://raw.githubusercontent.com/azalkmzc-lab/sarib-TV-2/refs/heads/main/ahmed_all_live.m3u8",
       "urls": []
     }
