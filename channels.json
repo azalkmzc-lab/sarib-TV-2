@@ -467,7 +467,8 @@
       "enabled": true,
       "url": "https://raw.githubusercontent.com/azalkmzc-lab/sarib-TV-2/refs/heads/main/ahmed_all_live.m3u8",
       "urls": [
-        "https://raw.githubusercontent.com/azalkmzc-lab/sarib-TV-2/refs/heads/main/ahmed_all_live_all_servers.m3u8"
+        "https://raw.githubusercontent.com/azalkmzc-lab/sarib-TV-2/refs/heads/main/ahmed_all_live_all_servers.m3u8",
+        "https://mylist-m3u-9an.pages.dev/zion.m3u"
       ]
     }
   },
