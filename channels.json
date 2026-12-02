@@ -385,9 +385,9 @@
     {
       "name": "تجربة بث2",
       "logo": "",
-      "url": "https://video.beeline.tv/live/d/channel319.isml/manifest-stb.mpd&keys=9145a6e0f778e61866f573d4944dd533:d02173d40515fea5c83944f21d0f3114",
+      "url": "https://live-event-1-enc.edgenextcdn.net/out/v1/5e6bf6cec93b4d70be12d109cdd43d4c/index.mpd",
       "urls": [
-        "https://video.beeline.tv/live/d/channel319.isml/manifest-stb.mpd&keys=9145a6e0f778e61866f573d4944dd533:d02173d40515fea5c83944f21d0f3114"
+        "https://live-event-1-enc.edgenextcdn.net/out/v1/5e6bf6cec93b4d70be12d109cdd43d4c/index.mpd"
       ],
       "group": "BOX"
     },
