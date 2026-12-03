@@ -421,6 +421,15 @@
         "https://blcco.linkip.org/live/3459_.m3u8"
       ],
       "group": "XTV Sport"
+    },
+    {
+      "name": "بي ان سبورت",
+      "logo": "",
+      "url": "https://alwanlive.stream/?channel=bein1",
+      "urls": [
+        "https://alwanlive.stream/?channel=bein1"
+      ],
+      "group": "تجربة قنوات"
     }
   ],
   "xtream_accounts": {
