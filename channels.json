@@ -489,7 +489,8 @@
       "enabled": true,
       "url": "https://raw.githubusercontent.com/azalkmzc-lab/sarib-TV-2/refs/heads/main/alive_all_servers.m3u8",
       "urls": [
-        "https://mylist-m3u-9an.pages.dev/zion.m3u"
+        "https://mylist-m3u-9an.pages.dev/zion.m3u",
+        "https://raw.githubusercontent.com/azalkmzc-lab/sarib-TV-2/refs/heads/main/alive_main.m3u8"
       ]
     }
   },
