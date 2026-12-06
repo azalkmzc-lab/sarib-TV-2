@@ -430,6 +430,15 @@
         "https://alwanlive.stream/?channel=bein1"
       ],
       "group": "تجربة قنوات"
+    },
+    {
+      "name": "ثمانية سبورت 3",
+      "logo": "",
+      "url": "https://fastlyrwb-live.cdn.intigral-ott.net/bpk-tv/STCT3/wv-pr/manifest.mpd&keys=4bc8e4e871589a45e7c0c7d245c243c6:4c5e8108e0f3cea4b588f5727d3de482",
+      "urls": [
+        "https://fastlyrwb-live.cdn.intigral-ott.net/bpk-tv/STCT3/wv-pr/manifest.mpd&keys=4bc8e4e871589a45e7c0c7d245c243c6:4c5e8108e0f3cea4b588f5727d3de482"
+      ],
+      "group": "8 Sport"
     }
   ],
   "xtream_accounts": {
