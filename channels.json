@@ -96,7 +96,8 @@
       "urls": [
         "https://scorezone.fun/api/stream/live/sports/play.m3u8?r=1&cat=bein&ci=0&si=2",
         "http://foxbleu.pro:80/play/live.php?mac=00:1A:79:77:33:8C&stream=78379&extension=ts",
-        "http://foxbleu.pro:80/play/live.php?mac=00:1A:79:77:33:8C&stream=78379&extension=ts"
+        "http://foxbleu.pro:80/play/live.php?mac=00:1A:79:77:33:8C&stream=78379&extension=ts",
+        "http://foxbleu.pro:80/play/live.php?mac=00:1A:79:77:33:8C&stream=13615&extension=ts"
       ],
       "group": "XTV Sport"
     },
