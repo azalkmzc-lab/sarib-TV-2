@@ -440,6 +440,15 @@
         "https://fastlyrwb-live.cdn.intigral-ott.net/bpk-tv/STCT3/wv-pr/manifest.mpd&keys=4bc8e4e871589a45e7c0c7d245c243c6:4c5e8108e0f3cea4b588f5727d3de482"
       ],
       "group": "8 Sport"
+    },
+    {
+      "name": "STC derma",
+      "logo": "",
+      "url": "https://fastlyrwb-live.cdn.intigral-ott.net/bpk-tv/STCD/wv-pr/manifest.mpd&keys=4307d51136956e78dd17fe4884ba66d1:e81223c66a46efacd95b83c9ebbb8c1c",
+      "urls": [
+        "https://fastlyrwb-live.cdn.intigral-ott.net/bpk-tv/STCD/wv-pr/manifest.mpd&keys=4307d51136956e78dd17fe4884ba66d1:e81223c66a46efacd95b83c9ebbb8c1c"
+      ],
+      "group": "Movies"
     }
   ],
   "xtream_accounts": {
