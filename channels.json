@@ -487,9 +487,9 @@
   "app_control": {
     "maintenance_mode": false,
     "maintenance_message": "",
-    "min_version": 2,
-    "latest_version": 2,
-    "latest_name": "1.2",
+    "min_version": 1,
+    "latest_version": 1,
+    "latest_name": "1.0",
     "update_url": "",
     "apk_url": "",
     "update_notes": "",
