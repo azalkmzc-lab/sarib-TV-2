@@ -92,9 +92,9 @@
     {
       "name": "XTV Sport2",
       "logo": "https://prod-media.beinsports.com/image/1681434540853_62e93e43-2e3d-4189-96e7-be622ac1d4ca.jpg",
-      "url": "https://scorezone.fun/api/stream/live/sports/play.m3u8?r=1&cat=bein&ci=0&si=2",
+      "url": "https://api.speedapp.space/hhuqckpg/w4q92sydi4/29.m3u8|User-Agent=Dalvik/2.1.0 (Linux;Android9;Build/PI)&Referer=",
       "urls": [
-        "https://scorezone.fun/api/stream/live/sports/play.m3u8?r=1&cat=bein&ci=0&si=2",
+        "https://api.speedapp.space/hhuqckpg/w4q92sydi4/29.m3u8|User-Agent=Dalvik/2.1.0 (Linux;Android9;Build/PI)&Referer=",
         "http://foxbleu.pro:80/play/live.php?mac=00:1A:79:77:33:8C&stream=78379&extension=ts",
         "http://foxbleu.pro:80/play/live.php?mac=00:1A:79:77:33:8C&stream=78379&extension=ts",
         "http://foxbleu.pro:80/play/live.php?mac=00:1A:79:77:33:8C&stream=13615&extension=ts"
