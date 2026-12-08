@@ -31,10 +31,6 @@
     {
       "name": "BOX",
       "logo": ""
-    },
-    {
-      "name": "تجربة قنوات",
-      "logo": ""
     }
   ],
   "channels": [
@@ -422,15 +418,6 @@
         "https://blcco.linkip.org/live/3459_.m3u8"
       ],
       "group": "XTV Sport"
-    },
-    {
-      "name": "بي ان سبورت 2",
-      "logo": "",
-      "url": "https://redperch.space/dramacardinalv2.php?id=alwan4",
-      "urls": [
-        "https://redperch.space/dramacardinalv2.php?id=alwan4"
-      ],
-      "group": "تجربة قنوات"
     },
     {
       "name": "ثمانية سبورت 3",
