@@ -485,7 +485,9 @@
   "stream_config": {
     "announcement": "الحمدلله",
     "telegram_link": "https://t.me/sarib_tv",
-    "networks_url": "https://live.liatv.net/api/networks"
+    "networks_url": "https://live.liatv.net/api/networks",
+    "channels_list_url": "http://kaidn-api.ilovesoulpunk.workers.dev/channels_list.json",
+    "channels_list_group": ""
   },
   "popup": {
     "enabled": false
