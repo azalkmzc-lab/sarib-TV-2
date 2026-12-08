@@ -1,0 +1,1549 @@
+{
+  "schema": "zaka.sources.auto/1.0",
+  "meta": {
+    "app": "ALBASHA TV",
+    "package": "com.media3.example",
+    "version": "6.0.5",
+    "revision": 2,
+    "generated_at": "2026-12-08T22:12:33+03:00",
+    "timezone": "Asia/Riyadh",
+    "auto_update": true,
+    "checksum": "b9d6c45973e1bc7359b9f196cdefff0b8bc57454f3508a2b8270ded8d234f05f"
+  },
+  "update": {
+    "enabled": true,
+    "mode": "self",
+    "description": "كل قاعدة تحديث جوّا الملف نفسه: أي أداة تقرأ الملف تنفّذ sources[].refresh وتكتب القيم الجديدة مكانها.",
+    "on_start": true,
+    "interval_minutes": 60,
+    "timeout_seconds": 25,
+    "retries": 3,
+    "backoff_seconds": [
+      2,
+      5,
+      10
+    ],
+    "concurrency": 3,
+    "headers": {
+      "User-Agent": "Mozilla/5.0"
+    },
+    "ttl_policy": "ttl_minutes لكل مصدر، وإذا فشل السحب نستخدم آخر قيمة محفوظة (fallback_to_cache)",
+    "fallback_to_cache": true,
+    "atomic_write": true,
+    "backup_before_write": true,
+    "keep_history": 3,
+    "verify": {
+      "type": "json",
+      "on_fail": "keep_previous"
+    }
+  },
+  "sources": [
+    {
+      "id": "api_main",
+      "name": "السيرفر الرئيسي — كل المحتوى",
+      "type": "http_form",
+      "enabled": true,
+      "url": "https://albashatv.site/api.php",
+      "method": "POST",
+      "encoding": "application/x-www-form-urlencoded",
+      "auth": null,
+      "headers": {
+        "User-Agent": "Mozilla/5.0"
+      },
+      "refresh": {
+        "enabled": true,
+        "ttl_minutes": 30,
+        "strategy": "replace_value",
+        "probe": {
+          "method": "POST",
+          "body": {
+            "method": "o9",
+            "event": "view"
+          }
+        },
+        "extract": {
+          "counts": "len(response)",
+          "sample": "response[0]"
+        },
+        "expect": {
+          "type": "json_array",
+          "min_items": 1
+        },
+        "on_error": "keep_cached"
+      },
+      "value": {
+        "status": "ok",
+        "checked_at": "2026-12-08T22:12:26+03:00",
+        "counts": {
+          "o2": 18,
+          "o3": 84,
+          "o4": 61,
+          "o5": 60,
+          "o6": 13447,
+          "o9": 9
+        },
+        "sample": {
+          "id": 1873,
+          "team1": "فاينورد",
+          "team2": "فايكنغ",
+          "time": "مباشر",
+          "img1": "https://jdwel.com/image/teams/1406.png",
+          "img2": "https://jdwel.com/image/teams/2338.png",
+          "url": "http://89.37.116.168:8080/live/3566988854267Ar/MPLWIPjd7Y/677079.ts?token=yyccdac.yaffzUf.X.afdfHyU.yHyadfHdbz.X.y.EG.ts.b1cdc9f53092a99657b339b50665d60f6fe79a7dca50f770754f6cb920686112...bGluay5mYWx0dWxvZy5vcmc6MjA1Mg==",
+          "user_agent": "",
+          "refrens": "",
+          "cookie": "",
+          "origin": "",
+          "scheme": "",
+          "om": ""
+        },
+        "_total": 9
+      }
+    },
+    {
+      "id": "firebase_update",
+      "name": "قاعدة Firebase — مصدر تحديث النسخة",
+      "type": "firebase_rtdb",
+      "enabled": true,
+      "url": "https://albasha-tv-d5960-default-rtdb.firebaseio.com",
+      "auth": null,
+      "refresh": {
+        "enabled": true,
+        "ttl_minutes": 15,
+        "strategy": "replace_value",
+        "endpoint": "/.json",
+        "select": "newest_push_key",
+        "extract": {
+          "latest_link": "children.*.link",
+          "nodes": "keys(root)"
+        },
+        "expect": {
+          "type": "json_object"
+        },
+        "on_error": "keep_cached"
+      },
+      "value": {
+        "status": "ok",
+        "checked_at": "2026-12-08T22:12:31+03:00",
+        "nodes": [
+          "FF",
+          "FI",
+          "MM",
+          "NN",
+          "bb",
+          "kk",
+          "tv",
+          "v6",
+          "v7",
+          "v8"
+        ],
+        "latest_link": "https://albashatv.site/ALBASHA_TV_V6.0.5.apk",
+        "app_reads_node": "v9",
+        "app_node_value": null,
+        "latest_node": "v8",
+        "total_links": 10
+      }
+    },
+    {
+      "id": "media_servers",
+      "name": "سيرفرات البث (مشتقّة من القنوات)",
+      "type": "derived",
+      "enabled": true,
+      "derive_from": "api_main",
+      "formula": "host(url) من قائمة o6",
+      "refresh": {
+        "enabled": true,
+        "ttl_minutes": 60,
+        "strategy": "replace_value",
+        "on_error": "keep_cached"
+      },
+      "value": {
+        "status": "ok",
+        "checked_at": "2026-12-08T22:12:33+03:00",
+        "total_hosts": 28,
+        "servers": [
+          {
+            "host": "185.191.126.127:8080",
+            "channels": 12171
+          },
+          {
+            "host": "46.34.3.132:80",
+            "channels": 1135
+          },
+          {
+            "host": "live-albashatv.site",
+            "channels": 48
+          },
+          {
+            "host": "103.205.17.67:8080",
+            "channels": 13
+          },
+          {
+            "host": "none",
+            "channels": 12
+          },
+          {
+            "host": "vg162.adcdsd123321.shop",
+            "channels": 10
+          },
+          {
+            "host": "backup.qurango.net",
+            "channels": 9
+          },
+          {
+            "host": "9.95856.org:2052",
+            "channels": 7
+          },
+          {
+            "host": "89.37.116.168:8080",
+            "channels": 7
+          },
+          {
+            "host": "shd-gcp-live.edgenextcdn.net",
+            "channels": 6
+          },
+          {
+            "host": "shd-gcp-live.lg.mncdn.com",
+            "channels": 5
+          },
+          {
+            "host": "cp11.adabmedia.com",
+            "channels": 3
+          },
+          {
+            "host": "dd.signalsignal.download",
+            "channels": 3
+          },
+          {
+            "host": "89.33.13.39:8080",
+            "channels": 2
+          },
+          {
+            "host": "103.28.88.174:2095",
+            "channels": 2
+          },
+          {
+            "host": "hugh.cdn.rumble.cloud",
+            "channels": 2
+          },
+          {
+            "host": "89.37.117.35:8080",
+            "channels": 1
+          },
+          {
+            "host": "live-hls-web-aja-gcp.thehlive.com",
+            "channels": 1
+          },
+          {
+            "host": "shd-mediacdn-live.edgenextcdn.net",
+            "channels": 1
+          },
+          {
+            "host": "still-mouse-4f73.yusf-dara1000.workers.dev",
+            "channels": 1
+          },
+          {
+            "host": "94.130.32.19:8080",
+            "channels": 1
+          },
+          {
+            "host": "luxipmax.xyz:8080",
+            "channels": 1
+          },
+          {
+            "host": "152.237.230.84:8082",
+            "channels": 1
+          },
+          {
+            "host": "102.177.177.21:8080",
+            "channels": 1
+          },
+          {
+            "host": "43.250.127.162:8080",
+            "channels": 1
+          },
+          {
+            "host": "45.155.90.224:8080",
+            "channels": 1
+          },
+          {
+            "host": "103.205.17.95:8080",
+            "channels": 1
+          },
+          {
+            "host": "43.250.127.195:8080",
+            "channels": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "gate",
+      "name": "بوابة الإعلان (WebView قبل التشغيل)",
+      "type": "http_html",
+      "enabled": true,
+      "url": "https://albashatv.site/10.html",
+      "auth": null,
+      "refresh": {
+        "enabled": true,
+        "ttl_minutes": 360,
+        "strategy": "replace_value",
+        "method": "GET",
+        "extract": {
+          "status_code": "status",
+          "title": "title_tag"
+        },
+        "on_error": "keep_cached"
+      },
+      "value": {
+        "status": "ok",
+        "checked_at": "2026-12-08T22:12:33+03:00",
+        "status_code": 200,
+        "title": "فتح الإعلان",
+        "size": 5779
+      }
+    }
+  ],
+  "endpoints": {
+    "base": "https://albashatv.site/api.php",
+    "note": "كل الطلبات POST + form-urlencoded + User-Agent Mozilla/5.0. بارامتران أساسيان: method و event.",
+    "list": {
+      "o2": {
+        "desc": "أقسام الرياضة",
+        "params": [
+          "event=view"
+        ],
+        "count": 18
+      },
+      "o3": {
+        "desc": "أقسام الأفلام",
+        "params": [
+          "event=view"
+        ],
+        "count": 84
+      },
+      "o4": {
+        "desc": "أقسام المسلسلات",
+        "params": [
+          "event=view"
+        ],
+        "count": 61
+      },
+      "o5": {
+        "desc": "أقسام الدول / البث المباشر",
+        "params": [
+          "event=view"
+        ],
+        "count": 60
+      },
+      "o6": {
+        "desc": "كل القنوات المباشرة",
+        "params": [
+          "event=view"
+        ],
+        "count": 13447
+      },
+      "o7": {
+        "desc": "أفلام قسم / حلقات مسلسل",
+        "params": [
+          "event=view|search",
+          "group_title",
+          "offset",
+          "limit"
+        ],
+        "count": 33813
+      },
+      "o8": {
+        "desc": "مسلسلات قسم",
+        "params": [
+          "event=view|search",
+          "group_title",
+          "offset",
+          "limit"
+        ],
+        "count": 18443
+      },
+      "o9": {
+        "desc": "مباريات اليوم",
+        "params": [
+          "event=view"
+        ],
+        "count": 9
+      }
+    }
+  },
+  "field_map": {
+    "id": "معرّف",
+    "name": "اسم",
+    "url": "رابط البث",
+    "logo": "شعار",
+    "user_agent": "يُرسل حرفياً مع رابط البث (غالباً U+200B)",
+    "group_title": "القسم",
+    "refrens": "Referer",
+    "cookie": "Cookie",
+    "origin": "Origin",
+    "om": "?",
+    "scheme": "?"
+  },
+  "catalog": {
+    "totals": {
+      "live_channels": 13447,
+      "movies": 33813,
+      "series": 18443,
+      "groups_sport": 18,
+      "groups_movies": 84,
+      "groups_series": 61,
+      "groups_countries": 60
+    },
+    "groups": {
+      "sport": [
+        {
+          "title": "beIN 4K",
+          "id": "12",
+          "img": "https://www.sportspro.com/wp-content/uploads/2023/04/BeIN-Sports-4-1.png"
+        },
+        {
+          "title": "beIN HD",
+          "id": "13",
+          "img": "https://www.sportspro.com/wp-content/uploads/2023/04/BeIN-Sports-4-1.png"
+        },
+        {
+          "title": "beIN SD",
+          "id": "10",
+          "img": "https://www.sportspro.com/wp-content/uploads/2023/04/BeIN-Sports-4-1.png"
+        },
+        {
+          "title": "ARBA SPORT",
+          "id": "11",
+          "img": "https://up6.cc/2026/03/177318858153661.png"
+        },
+        {
+          "title": "WORLD SPORT",
+          "id": "18",
+          "img": "https://up6.cc/2026/07/178450393290011.png"
+        },
+        {
+          "title": "MATCHES",
+          "id": "12",
+          "img": "https://up6.cc/2026/03/177318892176121.png"
+        },
+        {
+          "title": "MBC",
+          "id": "7",
+          "img": "https://up6.cc/2026/11/179488659733821.png"
+        },
+        {
+          "title": "OSN",
+          "id": "8",
+          "img": "https://up6.cc/2026/03/177285273536721.png"
+        },
+        {
+          "title": "NETFLIX",
+          "id": "9",
+          "img": "https://up6.cc/2026/03/177285278722411.png"
+        },
+        {
+          "title": "NEWS",
+          "id": "10",
+          "img": "https://up6.cc/2026/03/177285343857051.png"
+        },
+        {
+          "title": "KIDS",
+          "id": "11",
+          "img": "https://up6.cc/2026/03/17728532291111.png"
+        },
+        {
+          "title": "ISLAM TV",
+          "id": "12",
+          "img": "https://cdn-mef.meforum.org/dims4/default/febe218/2147483647/strip/true/crop/1181x665+0+22/resize/1000x563!/quality/90/?url=https%3A%2F%2Fcdn-mef.meforum.org%2Fb6%2F70%2Fda3052394e81bdf03a1f8e858f64%2Fislam-channel-logo-colour.png"
+        },
+        {
+          "title": "VIP TV",
+          "id": "13",
+          "img": "https://up6.cc/2026/03/177318917190281.png"
+        },
+        {
+          "title": "DOCUMENT",
+          "id": "15",
+          "img": "https://up6.cc/2026/03/177318951592581.png"
+        },
+        {
+          "title": "TARAB",
+          "id": "16",
+          "img": "https://ew.com/thmb/SpqVHh6pwaeIEqFO9hmVtMCiS4M=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Spotify-089b80c169d44fcfa110aebc6801289f.jpg"
+        },
+        {
+          "title": "FORJA TV",
+          "id": "17",
+          "img": "https://up6.cc/2026/07/178460238765261.png"
+        },
+        {
+          "title": "KITCHEN TV",
+          "id": "18",
+          "img": "https://up6.cc/2026/07/178460258727061.png"
+        },
+        {
+          "title": "AL RABIAA",
+          "id": "18",
+          "img": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSp665vKhfd_GtbFMUXGaiEjIwOuIPtG70h3yOcd3KfIUCuRUh-"
+        }
+      ],
+      "movies": [
+        {
+          "title": "ENGLISH MOVIES 2026 - إنجليزي",
+          "id": "156",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "ENGLISH MOVIES 2025 - إنجليزي",
+          "id": "157",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "ENGLISH MOVIES 23/24 - إنجليزي",
+          "id": "158",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "NETFLIX MOVIES - نتفلكس",
+          "id": "159",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "ACTION MOVIES - أكشن",
+          "id": "160",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "COMEDY MOVIES - كوميدي",
+          "id": "161",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "CRIME MOVIES - جريمة",
+          "id": "162",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "DOC MOVIES - وثائقيات",
+          "id": "163",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "ENGLISH OLD MOVIES - إنجليزي",
+          "id": "164",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "FAMILY MOVIES - عائلي",
+          "id": "165",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "HORROR MOVIES - رعب",
+          "id": "166",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "THRILLER MOVIES - اثارة",
+          "id": "167",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "FANTASY MOVIES - فانتازيا",
+          "id": "168",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "MOVIE SERIES | سلاسل الأفلام",
+          "id": "169",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "ADEL EMAM | عادل إمام",
+          "id": "170",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "AHMED HELMY | أحمد حلمي",
+          "id": "171",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "AHMED EL SAKKA | أحمد السقا",
+          "id": "172",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "BRAD PITT | براد بيت",
+          "id": "173",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "VAN DAMME | جان كلود فاندام",
+          "id": "174",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "2024 MULTI SUBTITLE MOVIES - تعدد الترجمة",
+          "id": "175",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "2023 MULTI SUBTITLE MOVIES - تعدد الترجمة",
+          "id": "176",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "2022 MULTI SUBTITLE MOVIES - تعدد الترجمة",
+          "id": "177",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "2021 MULTI SUBTITLE MOVIES - تعدد الترجمة",
+          "id": "178",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "2020 MULTI SUBTITLE MOVIES - تعدد الترجمة",
+          "id": "179",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "2019 MULTI SUBTITLE MOVIES - تعدد الترجمة",
+          "id": "180",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "2018 MULTI SUBTITLE MOVIES - تعدد الترجمة",
+          "id": "181",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "2017 MULTI SUBTITLE MOVIES - تعدد الترجمة",
+          "id": "182",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "2016 MULTI SUBTITLE MOVIES - تعدد الترجمة",
+          "id": "183",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "2015 MULTI SUBTITLE MOVIES - تعدد الترجمة",
+          "id": "184",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "MULTI SUBTITLE MOVIES - تعدد الترجمة",
+          "id": "185",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "ULTRA 4K MOVIES - الترا اتش دي",
+          "id": "186",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "DRAMA MOVIES - دراما",
+          "id": "187",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "ARABIC MOVIES - عربي",
+          "id": "188",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "EGYPT MOVIES - مصري",
+          "id": "189",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "GULF MOVIES - خليجي",
+          "id": "190",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "ZAMAN MOVIES - زمان",
+          "id": "191",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "THREATER - مسرحيات",
+          "id": "192",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "INDIAN MOVIES -  هندي",
+          "id": "193",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "MOROCCO MOVIES - مغربي",
+          "id": "194",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "TUNIS MOVIES - أفلام تونسيه",
+          "id": "195",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "ALGERIA MOVIES - أفلام جزائرية",
+          "id": "196",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "ASIAN MOVIES - آسيوي",
+          "id": "197",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "KOREA MOVIES - كوري",
+          "id": "198",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "KIDS MOVIES - أطفال",
+          "id": "199",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "UFC | WWE - عروض المصارعة",
+          "id": "200",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "TURKISH MOVIES - تركي",
+          "id": "201",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "BANGLA MOVIES - بنغالي",
+          "id": "202",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "INDIA MOVIES 2026 - هندي",
+          "id": "203",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "INDIA MOVIES 24/25 - هندي",
+          "id": "204",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "INDIA MOVIES 2023 - هندي",
+          "id": "205",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "INDIA MOVIES 2022 - هندي",
+          "id": "206",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "INDIA MOVIES 2019 -2021 - هندي",
+          "id": "207",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "INDIA MOVIES 2017 - 2018 - هندي",
+          "id": "208",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "INDIA MOVIES 2000 - 2016 - هندي",
+          "id": "209",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "INDIA MOVIES 90s - هندي",
+          "id": "210",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "INDIA CLASSIC MOVIES - كلاسيكي",
+          "id": "211",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "MALAYALAM MOVIES - مالايالام",
+          "id": "212",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "TAMIL MOVIES - تاميل",
+          "id": "213",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "TELUGU MOVIES - تيلجو",
+          "id": "214",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "GUJRATI MOVIES - غوجاراتي",
+          "id": "215",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "MARATHI MOVIES - مهاراتي",
+          "id": "216",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "KANNADA MOVIES - كانادا",
+          "id": "217",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "PANJABI MOVIES - بنجابي",
+          "id": "218",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "PAKISTANI MOVIES - باكستان",
+          "id": "219",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "WORLD CUP 2026 كاس العالم",
+          "id": "220",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "PAKISTANI TELEFILMS - باكستان",
+          "id": "221",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "PHILIPPINES MOVIES - فلبين",
+          "id": "222",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "THAILAND MOVIES - تايلاند",
+          "id": "223",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "IRAN MOVIES - ايران",
+          "id": "224",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "IRAN MOVIES DUB",
+          "id": "225",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "FRANCE ACTION - أكشن",
+          "id": "226",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "FRANCE THRILLER - إثارة",
+          "id": "227",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "FRANCE COMEDY - كوميديا",
+          "id": "228",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "FRANCE MOVIES - أفلام",
+          "id": "229",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "FRANCE FAMILY - عائلة",
+          "id": "230",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "FRANCE FICTION - خيالي",
+          "id": "231",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "FRANCE FANTASY - خيالي",
+          "id": "232",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "FRANCE DOCUMENTRY - وثائقي",
+          "id": "233",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "FRANCE NOUVEAUX - أخبار",
+          "id": "234",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "FRANCE ROMANCE - الرومانسية",
+          "id": "235",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "FRANCE HORROR - رعب",
+          "id": "236",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "FRANCE DISNEY - ديزني",
+          "id": "237",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "FRANCE ANIME - أنيمي",
+          "id": "238",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        },
+        {
+          "title": "FRANCE DRAMA - دراما",
+          "id": "239",
+          "img": "https://up6.cc/2026/09/17896557033391.png"
+        }
+      ],
+      "series": [
+        {
+          "title": "تركية مترجمة تعرض الآن",
+          "id": "394",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "تركية مدبلجة تعرض الآن",
+          "id": "418",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "مسلسلات عربية تعرض الآن",
+          "id": "395",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "مسلسلات أجنبية تعرض الآن",
+          "id": "396",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "مسلسلات أسيوية تعرض الآن",
+          "id": "397",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "مسلسلات انمي تعرض الآن",
+          "id": "419",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "TURKISH SUB SERIES - تركي مترجم",
+          "id": "288",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "TURKISH DUB SERIES - تركي مدبلج",
+          "id": "289",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "ENGLISH SUB SERIES - إنجليزي",
+          "id": "308",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "NETFLIX SERIES - نيتفليكس",
+          "id": "309",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "GULF SERIES - خليجي",
+          "id": "278",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "EGYPTION SERIES - مصري",
+          "id": "290",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "SHAHID VIP SERIES - شاهد",
+          "id": "275",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "IRAQ SERIES - العراق",
+          "id": "382",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "ARABIC SERIES - عربي",
+          "id": "276",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "SHAMI SERIES - شامي",
+          "id": "277",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "ZAMAN SERIES - زمان",
+          "id": "291",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "BADAWI SERIES - بدوية",
+          "id": "423",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN |2026| خليجي",
+          "id": "405",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN |2026| مصري",
+          "id": "406",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN |2026| عراقي",
+          "id": "409",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN |2026| سوري",
+          "id": "407",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN |2026| لبناني",
+          "id": "408",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN |2026| أطفال",
+          "id": "416",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN |2026| مغربي",
+          "id": "411",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN |2026| ليبيا",
+          "id": "414",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN |2026| تونسي",
+          "id": "413",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN |2026| جزائري",
+          "id": "412",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN |2026| برامج اسلامية",
+          "id": "417",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN |2026| أردني فلسطيني",
+          "id": "410",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN |2026| برامج ترفيهية",
+          "id": "415",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN 2025 - خليجي",
+          "id": "383",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN 2025 - مصري",
+          "id": "385",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN 2025 - عربي",
+          "id": "388",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN 2025 - شامي",
+          "id": "384",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN 2025 - عراقي",
+          "id": "386",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN 2025 - اردني",
+          "id": "387",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN 2025 - أطفال",
+          "id": "390",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADAN 2025 - برامج",
+          "id": "389",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADHAN 2024 - رمضان",
+          "id": "311",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "RAMADHAN 2023 - رمضان",
+          "id": "310",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "SHASHA SERIES - منصة",
+          "id": "287",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "HBO MAX SERIES - منصة",
+          "id": "282",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "APPLE TV SERIES - منصة",
+          "id": "281",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "ANIME SERIES - إنمي",
+          "id": "280",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "KIDS SERIES - أطفال",
+          "id": "279",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "QURAN - قرآن کریم",
+          "id": "293",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "INDIA SUB SERIES - هندي مترجم",
+          "id": "285",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "INDIA DUB SERIES - هندي مدبلج",
+          "id": "284",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "PAKISTANI SERIES - باكستان",
+          "id": "393",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "HINDI ALT BALAJI SERIES",
+          "id": "374",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "ASIAN SERIES - آسيوي",
+          "id": "292",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "THAILAND SERIES - تايلاند",
+          "id": "375",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "WWE SERIES - مصارعة",
+          "id": "307",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "HEKAYAT SERIES - حكايات",
+          "id": "283",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "TV SHOWS - برامج تلفزيونية",
+          "id": "295",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "DOC SERIES - وثائقية",
+          "id": "294",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "HISTORICAL SERIES - تاريخي",
+          "id": "274",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "IRAN SERIES - ايران",
+          "id": "286",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "COURSES - كورسات تعليمية",
+          "id": "312",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        },
+        {
+          "title": "SPORT SHOWS - برنامج رياضي",
+          "id": "313",
+          "img": "https://up6.cc/2026/09/178965724969231.png"
+        }
+      ],
+      "countries": [
+        {
+          "title": "EGYPT",
+          "id": "0",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/egypt/flag-round-250.png"
+        },
+        {
+          "title": "SAUDI",
+          "id": "1",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/saudi-arabia/flag-round-250.png"
+        },
+        {
+          "title": "MOROCCO",
+          "id": "2",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/morocco/flag-round-250.png"
+        },
+        {
+          "title": "QATAR",
+          "id": "3",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/qatar/flag-round-250.png"
+        },
+        {
+          "title": "UNITED",
+          "id": "3",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/united-arab-emirates/flag-round-250.png"
+        },
+        {
+          "title": "BAHRAIN",
+          "id": "4",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/bahrain/flag-round-250.png"
+        },
+        {
+          "title": "KUWAIT",
+          "id": "5",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/kuwait/flag-round-250.png"
+        },
+        {
+          "title": "JORDAN",
+          "id": "6",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/jordan/flag-round-250.png"
+        },
+        {
+          "title": "TUNISIA",
+          "id": "7",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/tunisia/flag-round-250.png"
+        },
+        {
+          "title": "LIBYA",
+          "id": "8",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/libya/flag-round-250.png"
+        },
+        {
+          "title": "ALGERIA",
+          "id": "9",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/algeria/flag-round-250.png"
+        },
+        {
+          "title": "IRAQ",
+          "id": "10",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/iraq/flag-round-250.png"
+        },
+        {
+          "title": "YEMEN",
+          "id": "10",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/yemen/flag-round-250.png"
+        },
+        {
+          "title": "SUDAN",
+          "id": "11",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/sudan/flag-round-250.png"
+        },
+        {
+          "title": "SYRIA",
+          "id": "12",
+          "img": "https://up6.cc/2026/06/178135917007591.png"
+        },
+        {
+          "title": "PAKISTAN",
+          "id": "13",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/pakistan/flag-round-250.png"
+        },
+        {
+          "title": "OMAN",
+          "id": "15",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/oman/flag-round-250.png"
+        },
+        {
+          "title": "MOURITANIA",
+          "id": "16",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/mauritania/flag-round-250.png"
+        },
+        {
+          "title": "LEBANON",
+          "id": "17",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/lebanon/flag-round-250.png"
+        },
+        {
+          "title": "FRANCE",
+          "id": "18",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/france/flag-round-250.png"
+        },
+        {
+          "title": "Thailand",
+          "id": "19",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/thailand/flag-round-250.png"
+        },
+        {
+          "title": "INDIAN",
+          "id": "20",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/india/flag-round-250.png"
+        },
+        {
+          "title": "Bangladesh",
+          "id": "21",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/bangladesh/flag-round-250.png"
+        },
+        {
+          "title": "Philippines",
+          "id": "22",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/philippines/flag-round-250.png"
+        },
+        {
+          "title": "INDONESIA",
+          "id": "23",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/indonesia/flag-round-250.png"
+        },
+        {
+          "title": "AFGANISTAN",
+          "id": "24",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/afghanistan/flag-round-250.png"
+        },
+        {
+          "title": "GEREMANY",
+          "id": "25",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/germany/flag-round-250.png"
+        },
+        {
+          "title": "Belgium",
+          "id": "26",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/belgium/flag-round-250.png"
+        },
+        {
+          "title": "SWITZERLAND",
+          "id": "27",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/switzerland/flag-round-250.png"
+        },
+        {
+          "title": "HOLLANDA",
+          "id": "28",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/netherlands/flag-round-250.png"
+        },
+        {
+          "title": "SPAIN",
+          "id": "29",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/spain/flag-round-250.png"
+        },
+        {
+          "title": "PORTUGAL",
+          "id": "30",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/portugal/flag-round-250.png"
+        },
+        {
+          "title": "ITALIA",
+          "id": "31",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/italy/flag-round-250.png"
+        },
+        {
+          "title": "POLISH",
+          "id": "32",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/poland/flag-round-250.png"
+        },
+        {
+          "title": "SWEEDISH",
+          "id": "33",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/sweden/flag-round-250.png"
+        },
+        {
+          "title": "DENAMRK",
+          "id": "34",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/denmark/flag-round-250.png"
+        },
+        {
+          "title": "FINLAND",
+          "id": "35",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/finland/flag-round-250.png"
+        },
+        {
+          "title": "Australia",
+          "id": "36",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/australia/flag-round-250.png"
+        },
+        {
+          "title": "NORWAY",
+          "id": "37",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/norway/flag-round-250.png"
+        },
+        {
+          "title": "RUSSIAN",
+          "id": "38",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/russia/flag-round-250.png"
+        },
+        {
+          "title": "UKRAINE",
+          "id": "39",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/ukraine/flag-round-250.png"
+        },
+        {
+          "title": "CZECH REPUBLIC",
+          "id": "40",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/czech-republic/flag-round-250.png"
+        },
+        {
+          "title": "ROMANIAN",
+          "id": "41",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/romania/flag-round-250.png"
+        },
+        {
+          "title": "GREECE",
+          "id": "42",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/greece/flag-round-250.png"
+        },
+        {
+          "title": "BULGARIA",
+          "id": "43",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/bulgaria/flag-round-250.png"
+        },
+        {
+          "title": "TURKISH",
+          "id": "44",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/turkey/flag-round-250.png"
+        },
+        {
+          "title": "IRAN",
+          "id": "45",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/iran/flag-round-250.png"
+        },
+        {
+          "title": "HRVATSKA",
+          "id": "46",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/croatia/flag-round-250.png"
+        },
+        {
+          "title": "Serbia",
+          "id": "47",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/serbia/flag-round-250.png"
+        },
+        {
+          "title": "EXYU GENERAL",
+          "id": "50",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/bosnia-and-herzegovina/flag-round-250.png"
+        },
+        {
+          "title": "ALBANIAN",
+          "id": "51",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/albania/flag-round-250.png"
+        },
+        {
+          "title": "MACEDONIA",
+          "id": "52",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/macedonia/flag-round-250.png"
+        },
+        {
+          "title": "ARMENIA",
+          "id": "53",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/armenia/flag-round-250.png"
+        },
+        {
+          "title": "GEORGIA",
+          "id": "54",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/georgia/flag-round-250.png"
+        },
+        {
+          "title": "Lithuania",
+          "id": "55",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/lithuania/flag-round-250.png"
+        },
+        {
+          "title": "AZERBAIJAN",
+          "id": "56",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/azerbaijan/flag-round-250.png"
+        },
+        {
+          "title": "CANADA",
+          "id": "57",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/canada/flag-round-250.png"
+        },
+        {
+          "title": "BRAZIL",
+          "id": "58",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/brazil/flag-round-250.png"
+        },
+        {
+          "title": "Hungary",
+          "id": "59",
+          "img": "https://s3.eu-west-2.amazonaws.com/qmasters/flags/png/hungary/flag-round-250.png"
+        },
+        {
+          "title": "KURDISTAN",
+          "id": "60",
+          "img": "https://up6.cc/2026/08/178732999366621.png"
+        }
+      ]
+    }
+  },
+  "state": {
+    "last_run_at": "2026-12-08T22:12:33+03:00",
+    "last_run_result": "ok",
+    "revision": 2,
+    "hashes": {
+      "api_main": "a3b1b445293c0e940e75ec6731e30282175c15ab1d00f6a229bb6327c4cfffd3",
+      "firebase_update": "b9959cd2ce5a6a34a4972138706d67b123c0d7dc06b7bb15f3f3e79a57b723ac",
+      "media_servers": "3c2672c87d9e130f7e1f82a939157ce4aef2bbf4d429bc73c38ae2c7164385d8",
+      "gate": "198c86fda802c403f312995f52c1cd4931cffbc11f1c217a1911d15227c97c92"
+    },
+    "history": [
+      {
+        "at": "2026-12-08T22:12:33+03:00",
+        "changed": [
+          "api_main",
+          "firebase_update",
+          "media_servers",
+          "gate"
+        ],
+        "ok": 4,
+        "fail": 0,
+        "skipped": 0
+      }
+    ]
+  }
+}
