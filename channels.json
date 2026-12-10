@@ -75,9 +75,9 @@
     {
       "name": "XTV  Sport 1",
       "logo": "https://prod-media.beinsports.com/image/1681434540853_62e93e43-2e3d-4189-96e7-be622ac1d4ca.jpg",
-      "url": "http://strongsat.site:80/play/live.php?mac=00:1A:79:3B:AC:58&stream=1156631&extension=ts",
+      "url": "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_hd/playlist.m3u8",
       "urls": [
-        "http://strongsat.site:80/play/live.php?mac=00:1A:79:3B:AC:58&stream=1156631&extension=ts",
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_hd/playlist.m3u8",
         "https://api.speedapp.space/hhuqckpg/w4q92sydi4/28.m3u8|User-Agent=Dalvik/2.1.0 (Linux;Android9;Build/PI)&Referer=",
         "http://foxbleu.pro:80/play/live.php?mac=00:1A:79:77:33:8C&stream=78378&extension=ts",
         "http://foxbleu.pro:80/play/live.php?mac=00:1A:79:77:33:8C&stream=13608&extension=ts",
