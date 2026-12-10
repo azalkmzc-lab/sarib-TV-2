@@ -219,15 +219,6 @@
       "group": "XTV Sport"
     },
     {
-      "name": "Wanwan Time Sports",
-      "logo": "https://upload.wikimedia.org/wikipedia/commons/9/96/ON_Sport_Logo.svg?utm_source=ar.wikipedia.org&utm_campaign=index&utm_content=original",
-      "url": "http://ar.ycncdn.online/live/007000/index.m3u8",
-      "urls": [
-        "http://ar.ycncdn.online/live/007000/index.m3u8"
-      ],
-      "group": "XTV Sport"
-    },
-    {
       "name": "الوان سبورت 1",
       "logo": "https://alwansports.com/wp-content/uploads/2026/07/%D8%A7%D9%84%D9%88%D8%A7%D9%86-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A9-scaled.png",
       "url": "http://foxbleu.pro:80/play/live.php?mac=00:1A:79:77:33:8C&stream=402388&extension=ts",
