@@ -211,9 +211,9 @@
     {
       "name": "XTV Sports 3",
       "logo": "https://prod-media.beinsports.com/image/1681434540853_62e93e43-2e3d-4189-96e7-be622ac1d4ca.jpg",
-      "url": "http://line.tvdsz.cc/play/live.php?mac=00:1A:79:fd:56:0d&stream=798830&extension=ts",
+      "url": "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_3_hd/playlist.m3u8",
       "urls": [
-        "http://line.tvdsz.cc/play/live.php?mac=00:1A:79:fd:56:0d&stream=798830&extension=ts",
+        "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_3_hd/playlist.m3u8",
         "http://foxbleu.pro:80/play/live.php?mac=00:1A:79:77:33:8C&stream=89342&extension=ts"
       ],
       "group": "XTV Sport"
