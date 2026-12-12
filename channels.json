@@ -418,9 +418,9 @@
     },
     "series": {
       "enabled": true,
-      "server_host": "http://1.sharkpro.ink",
-      "username": "6470135317",
-      "password": "2880249323"
+      "server_host": "http://servx.pro",
+      "username": "homel",
+      "password": "kimo2023"
     },
     "movies": {
       "enabled": true,
