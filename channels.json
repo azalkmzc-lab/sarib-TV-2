@@ -419,7 +419,7 @@
     "series": {
       "enabled": true,
       "server_host": "http://servx.pro",
-      "username": "homel",
+      "username": "homelg",
       "password": "kimo2023"
     },
     "movies": {
