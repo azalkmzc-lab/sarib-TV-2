@@ -439,7 +439,7 @@
     {
       "isActive": true,
       "backdropUrl": "https://i.pinimg.com/736x/52/5a/6c/525a6c00bb2d0d6e78d67076ff549ca0.jpg",
-      "streamUrl": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-quran-tv/5ade268066b7ec605d753d973d37e0e5/index.mpd?audio_language=ar&video_codec=H264&video_framerate=25-25&video_height=144-1080"
+      "streamUrl": "https://fastlyrwb-live.cdn.intigral-ott.net/bpk-tv/KSAM/wv-pr/manifest.mpd"
     }
   ],
   "app_control": {
