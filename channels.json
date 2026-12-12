@@ -398,6 +398,15 @@
         "http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sport_9_hd/playlist.m3u8"
       ],
       "group": "XTV Sport"
+    },
+    {
+      "name": "Film colors",
+      "logo": "",
+      "url": "http://195.128.27.253:2095/live/4116039046/6281134156/2098837.ts",
+      "urls": [
+        "http://195.128.27.253:2095/live/4116039046/6281134156/2098837.ts"
+      ],
+      "group": "Movies"
     }
   ],
   "xtream_accounts": {
