@@ -408,6 +408,15 @@
         "http://195.128.27.253:2095/live/4116039046/6281134156/2098837.ts"
       ],
       "group": "Movies"
+    },
+    {
+      "name": "MBC action",
+      "logo": "",
+      "url": "https://shd-gcp-live.lg.mncdn.com/live/bitmovin-mbc-action/8ea6ca1108d03e03da5e61372354f5c8/index.mpd?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264",
+      "urls": [
+        "https://shd-gcp-live.lg.mncdn.com/live/bitmovin-mbc-action/8ea6ca1108d03e03da5e61372354f5c8/index.mpd?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264"
+      ],
+      "group": "MBC"
     }
   ],
   "xtream_accounts": {
