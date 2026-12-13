@@ -449,7 +449,7 @@
     {
       "isActive": true,
       "backdropUrl": "https://i.pinimg.com/736x/52/5a/6c/525a6c00bb2d0d6e78d67076ff549ca0.jpg",
-      "streamUrl": "https://fastlyrwb-live.cdn.intigral-ott.net/bpk-tv/KSAM/wv-pr/manifest.mpd"
+      "streamUrl": "http://live.mp3quran.net:9936/"
     }
   ],
   "app_control": {
