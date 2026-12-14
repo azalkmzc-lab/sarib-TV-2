@@ -452,6 +452,15 @@
         "https://live-uae-next.spacetoongo.com/ST_MENA_NEXT/hls/r9p2hjipmw2kl.m3u8"
       ],
       "group": "Play kids"
+    },
+    {
+      "name": "الوان سبورت",
+      "logo": "",
+      "url": "http://45.148.147.86:2090/ll/RWF5NHRQQ0hOLzQrYlZpUUR5bUdWWGpBSkJwcWN4NGJtS3RiYjNRc1BtMWRPR1Ntaks5a1ZPK0I0am42VjRxMAo=",
+      "urls": [
+        "http://45.148.147.86:2090/ll/RWF5NHRQQ0hOLzQrYlZpUUR5bUdWWGpBSkJwcWN4NGJtS3RiYjNRc1BtMWRPR1Ntaks5a1ZPK0I0am42VjRxMAo="
+      ],
+      "group": "الوان سبورت"
     }
   ],
   "xtream_accounts": {
